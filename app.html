@@ -43,12 +43,14 @@ const browserModelId='onnx-community/Qwen3.5-0.8B-ONNX';let browserModelPromise=
 function isPublicBrowserAI(){return ['https:','http:'].includes(location.protocol)}
 async function getBrowserModel(onProgress){
   if(!browserModelPromise){browserModelPromise=(async()=>{
-    const {AutoProcessor,Qwen3_5ForConditionalGeneration,RawImage}=await import('https://esm.sh/@huggingface/transformers@next');
+    onProgress?.('Loading Veyro AI runtime…');
+    let runtime;try{runtime=await import('https://esm.sh/@huggingface/transformers@next')}catch(firstError){try{runtime=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@next/+esm')}catch(secondError){throw new Error(`Could not load the AI runtime from either CDN. ${secondError instanceof Error?secondError.message:String(secondError)}`,{cause:firstError})}}
+    const {AutoProcessor,Qwen3_5ForConditionalGeneration,RawImage}=runtime;
     const processor=await AutoProcessor.from_pretrained(browserModelId);
     const load=(device,dtype)=>Qwen3_5ForConditionalGeneration.from_pretrained(browserModelId,{device,dtype,progress_callback:event=>{if(event?.status==='progress'&&event.total)onProgress?.(`${event.file||'model'} · ${Math.round(event.progress)}%`)}});
     let model;try{model=await load(navigator.gpu?'webgpu':'wasm',navigator.gpu?{embed_tokens:'q4f16',decoder_model_merged:'q4f16',vision_encoder:'q4f16'}:{embed_tokens:'q4',decoder_model_merged:'q4',vision_encoder:'q4'})}catch(error){if(!navigator.gpu)throw error;model=await load('wasm',{embed_tokens:'q4',decoder_model_merged:'q4',vision_encoder:'q4'})}
     return{processor,model,RawImage};
-  })().catch(error=>{browserModelPromise=null;throw error})}
+  })().catch(error=>{browserModelPromise=null;const detail=error instanceof Error?error.message:String(error);throw new Error(`Veyro could not load its built-in AI model. Check your internet connection and allow access to esm.sh or cdn.jsdelivr.net, plus huggingface.co, then retry. Details: ${detail}`)})}
   return browserModelPromise;
 }
 async function runBrowserAI(request,onProgress){
@@ -103,7 +105,7 @@ form.addEventListener('submit',async e=>{
     }else{
       const d=await chatWithVeyro(request,token=>{if(!streamStarted){typing.textContent='';typing.classList.remove('typing');streamStarted=true}typing.textContent+=token;conversation.scrollTop=conversation.scrollHeight});clearTimeout(progress);typing.classList.remove('typing');typing.textContent=d.text;if(text)history.push({role:'user',content:text});history.push({role:'assistant',content:d.text});
     }
-  }catch(err){clearTimeout(progress);typing?.closest('.message')?.remove();addMessage('I couldn’t finish that request: '+err.message,'ai')}
+  }catch(err){clearTimeout(progress);typing?.closest('.message')?.remove();if(isPublicBrowserAI())hint.textContent='MODEL LOAD FAILED · CHECK INTERNET AND RETRY';addMessage('I couldn’t finish that request: '+err.message,'ai')}
   finally{attachment=null;fileInput.value='';send.disabled=false;updatePlaceholder();input.focus()}
 });input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>{input.value=c.dataset.prompt;if(c.dataset.website==='true'){intent='website';document.querySelector('#websiteMode').classList.add('active');updatePlaceholder()}input.focus()}));document.querySelector('#newChat').addEventListener('click',()=>{conversation.innerHTML='<div class="empty" id="empty"><b>Welcome to Veyro Astra.</b> Veyro AI is ready to load. The first message downloads the model in your browser.</div>';document.querySelector('#suggestions').style.display='grid';input.value='';history=[];lastWebsiteHtml='';resetTools();window.scrollTo({top:0,behavior:'smooth'})});document.querySelector('#settings').addEventListener('click',()=>alert('Veyro runs its built-in Qwen 3.5 model in your browser. Model files download on first use; chats and saved plugins stay in this browser.'));
