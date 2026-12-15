@@ -6,6 +6,13 @@ A static website for Veyro Astra, including a browser-based AI workspace.
 
 - `index.html` — public landing page
 - `app.html` — Veyro Astra chat workspace
+- `Landing/page/` — canonical landing-page route
+- `AI/WorkSpace/` — canonical AI workspace route
+
+On the current GitHub Pages project host, the public routes will be:
+
+- `https://kiramoon1348-creator.github.io/veyroai-site/Landing/page/`
+- `https://kiramoon1348-creator.github.io/veyroai-site/AI/WorkSpace/`
 
 ## AI and privacy
 
