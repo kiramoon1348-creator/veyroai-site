@@ -1,6 +1,6 @@
 # VeyroAI
 
-A static website for Veyro Astra, including a browser-based AI workspace.
+A static website for Veyro Astra 1.3, including a browser-based AI workspace.
 
 ## Pages
 
