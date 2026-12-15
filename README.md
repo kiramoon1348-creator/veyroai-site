@@ -6,14 +6,14 @@ A static website for Veyro Astra 1.3, including a browser-based AI workspace.
 
 - `index.html` — public landing page
 - `app.html` — Veyro Astra chat workspace
-- `VeyroAI/WorkSpace/` — landing page with Veyro information
-- `VeyroAI/Ai/Workspace/` — Veyro AI chat workspace
-- `Landing/page/` and `AI/WorkSpace/` remain as compatible aliases
+- `/` — landing page with Veyro information
+- `/AI/Workspace/` — Veyro AI chat workspace
+- `Landing/page/`, `AI/WorkSpace/`, `VeyroAI/WorkSpace/`, and `VeyroAI/Ai/Workspace/` remain as compatible aliases
 
-On the current GitHub Pages project host, the public routes will be:
+Custom domain routes:
 
-- `https://kiramoon1348-creator.github.io/veyroai-site/VeyroAI/WorkSpace/`
-- `https://kiramoon1348-creator.github.io/veyroai-site/VeyroAI/Ai/Workspace/`
+- `https://veyro.com/`
+- `https://veyro.com/AI/Workspace/`
 
 ## AI and privacy
 
@@ -23,4 +23,4 @@ Custom plugins are instruction sets saved in that browser's local storage. They 
 
 ## Hosting
 
-This site deploys to GitHub Pages on pushes to `main`. Enable **Settings → Pages → Build and deployment → GitHub Actions** in the repository if Pages is not already enabled.
+This site deploys to GitHub Pages on pushes to `main`. Enable **Settings → Pages → Build and deployment → GitHub Actions** in the repository if Pages is not already enabled. Point the domain's apex A records to GitHub Pages (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, and `185.199.111.153`).
