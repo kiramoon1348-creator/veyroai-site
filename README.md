@@ -4,10 +4,11 @@ A static website for Veyro Astra 1.3, including a browser-based AI workspace.
 
 ## Pages
 
-- `index.html` — public landing page
+- `index.html` — VeyroAI.com destination chooser
 - `app.html` — Veyro Astra chat workspace
-- `/` — landing page with Veyro information
+- `/` — chooser for the AI workspace or workspace steps
 - `/AI/Workspace/` — Veyro AI chat workspace
+- `/VeyroAI/WorkSpace/` — workspace information and steps
 - `Landing/page/`, `AI/WorkSpace/`, `VeyroAI/WorkSpace/`, and `VeyroAI/Ai/Workspace/` remain as compatible aliases
 
 Custom domain routes:
