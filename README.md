@@ -13,8 +13,8 @@ A static website for Veyro Astra 1.3, including a browser-based AI workspace.
 
 Custom domain routes:
 
-- `https://veyro.com/`
-- `https://veyro.com/AI/Workspace/`
+- `https://veyroai.com/`
+- `https://veyroai.com/AI/Workspace/`
 
 ## AI and privacy
 
